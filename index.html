@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التقرير النهائي — الأستاذ عبد الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:     #1C2B4A;
+  --primary-lt:  #2A3F6B;
+  --accent:      #C4962A;
+  --accent-lt:   #F0E4C0;
+  --accent-mid:  #D4A84B;
+  --bg-light:    #F4F6FA;
+  --bg-mid:      #EEF1F8;
+  --border:      #DDE3EE;
+  --text-pri:    #1C2B4A;
+  --text-sec:    #5A6478;
+  --text-muted:  #8B94A8;
+  --white:       #FFFFFF;
+  --success:     #2D6A4F;
+  --success-lt:  #D1FAE5;
+  --font:        'IBM Plex Sans Arabic', 'Segoe UI', Arial, sans-serif;
+  --radius:      12px;
+  --shadow-sm:   0 2px 8px rgba(28,43,74,.08);
+  --shadow-md:   0 6px 24px rgba(28,43,74,.13);
+  --shadow-lg:   0 16px 48px rgba(28,43,74,.18);
+  --transition:  0.3s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--text-pri);
+  background: var(--white);
+  line-height: 1.75;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-light); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ===== STICKY NAV ===== */
+nav {
+  position: fixed; top: 0; right: 0; left: 0; z-index: 1000;
+  background: rgba(28,43,74,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,150,42,.3);
+  padding: 0 5%;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-icon {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: white;
+}
+.nav-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.9); }
+.nav-links {
+  display: flex; gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+.nav-links a:hover,
+.nav-links a.active { background: rgba(196,150,42,.2); color: var(--accent); }
+
+/* ===== PRINT BUTTON ===== */
+.print-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.print-btn:hover { background: #b8872a; transform: translateY(-1px); }
+
+/* ===== HERO / COVER ===== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #0f1c33 0%, #1C2B4A 40%, #243460 70%, #1a2844 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 90px 8% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: .07;
+  background: var(--accent);
+  pointer-events: none;
+}
+.hero-orb-1 { width: 600px; height: 600px; top: -150px; left: -150px; }
+.hero-orb-2 { width: 400px; height: 400px; bottom: -100px; right: 10%; }
+.hero-orb-3 { width: 200px; height: 200px; top: 30%; right: 35%; opacity: .04; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(196,150,42,.15);
+  border: 1px solid rgba(196,150,42,.35);
+  color: #E8C76A;
+  padding: 6px 18px; border-radius: 30px;
+  font-size: 12.5px; font-weight: 500;
+  margin-bottom: 28px; width: fit-content;
+  animation: fadeInDown .7s ease both;
+}
+.hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.3 } }
+
+.hero-title {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  animation: fadeInUp .7s .1s ease both;
+}
+.hero-subtitle {
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 400;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 32px;
+  animation: fadeInUp .7s .2s ease both;
+}
+.hero-period {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px; padding: 12px 22px;
+  margin-bottom: 50px;
+  animation: fadeInUp .7s .3s ease both;
+}
+.period-label { font-size: 11px; color: rgba(255,255,255,.5); }
+.period-val { font-size: 14px; font-weight: 600; color: white; }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  animation: fadeInUp .7s .4s ease both;
+}
+.hero-stat {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  text-align: center;
+  transition: var(--transition);
+  cursor: default;
+}
+.hero-stat:hover { background: rgba(255,255,255,.1); transform: translateY(-4px); border-color: rgba(196,150,42,.4); }
+.stat-num {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.stat-lbl { font-size: 12px; color: rgba(255,255,255,.6); }
+
+.hero-verse {
+  margin-top: 50px;
+  background: rgba(196,150,42,.1);
+  border-right: 4px solid var(--accent);
+  padding: 18px 22px; border-radius: 0 10px 10px 0;
+  animation: fadeInUp .7s .5s ease both;
+}
+.verse-text { font-size: 17px; font-weight: 600; color: rgba(255,255,255,.92); text-align: center; }
+.verse-ref { font-size: 11px; color: rgba(255,255,255,.5); text-align: center; margin-top: 4px; }
+
+/* ===== SECTION WRAPPER ===== */
+.section {
+  padding: 80px 8%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.section-full { padding: 80px 8%; }
+.section-dark { background: var(--primary); }
+.section-gray { background: var(--bg-light); }
+
+.section-head {
+  text-align: right;
+  margin-bottom: 44px;
+}
+.section-eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 8px; display: block;
+}
+.section-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700; color: var(--primary); line-height: 1.25;
+}
+.section-line {
+  width: 50px; height: 3px;
+  background: var(--accent); border-radius: 2px;
+  margin-top: 12px;
+}
+
+/* ===== INTRO ===== */
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.intro-text-col { }
+.intro-text {
+  font-size: 15.5px; color: var(--text-pri);
+  line-height: 1.95; margin-bottom: 18px;
+}
+.highlight { color: var(--primary); font-weight: 600; }
+.hadith-block {
+  background: var(--bg-mid);
+  border-right: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px; margin-bottom: 24px;
+}
+.hadith-label { font-size: 11px; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
+.hadith-text { font-size: 17px; font-weight: 700; color: var(--primary); text-align: center; }
+
+.milestones-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.milestone-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.milestone-card:hover { box-shadow: var(--shadow-md); transform: translateX(-4px); border-color: var(--accent); }
+.milestone-icon {
+  min-width: 44px; height: 44px;
+  background: var(--accent-lt);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.milestone-body h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.milestone-body p { font-size: 12.5px; color: var(--text-sec); line-height: 1.6; }
+
+/* ===== KPI CARDS ===== */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 48px; }
+.kpi-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px 20px;
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.kpi-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px; border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--primary);
+}
+.kpi-card.gold::after { background: var(--accent); }
+.kpi-card.green::after { background: var(--success); }
+.kpi-card.blue::after { background: #3D72B4; }
+.kpi-label { font-size: 12px; color: var(--text-sec); font-weight: 500; margin-bottom: 8px; }
+.kpi-value {
+  font-size: 28px; font-weight: 700; color: var(--primary);
+  direction: ltr; text-align: right;
+}
+.kpi-value.gold { color: var(--accent); }
+.kpi-value.green { color: var(--success); }
+.kpi-value.blue { color: #3D72B4; }
+.kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+/* ===== CHARTS ===== */
+.charts-row { display: grid; grid-template-columns: 420px 1fr; gap: 24px; margin-bottom: 48px; }
+.chart-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.chart-title { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 18px; text-align: center; }
+.chart-wrap { position: relative; }
+
+/* ===== FAMILY TABLE ===== */
+.family-table-wrap {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.family-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13.5px;
+}
+.family-table thead tr { background: var(--primary); }
+.family-table thead th {
+  padding: 13px 16px; color: white; font-weight: 600;
+  text-align: center; font-size: 13px;
+}
+.family-table thead th:first-child { text-align: right; }
+.family-table thead th.gold-cell { background: var(--accent); }
+.family-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.family-table tbody tr:nth-child(even) { background: var(--bg-light); }
+.family-table tbody tr:hover { background: var(--accent-lt); }
+.family-table tbody td { padding: 11px 16px; text-align: center; }
+.family-table tbody td:first-child { text-align: right; font-weight: 600; }
+.family-table tfoot tr { background: var(--primary); }
+.family-table tfoot td {
+  padding: 12px 16px; color: white; font-weight: 700;
+  text-align: center; font-size: 14px;
+}
+.family-table tfoot td:first-child { text-align: right; }
+.family-table tfoot td.gold-cell { background: var(--accent); font-size: 15px; }
+.amount-cell { color: var(--primary); font-weight: 600; direction: ltr; }
+.location-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg-mid); border-radius: 20px;
+  padding: 3px 10px; font-size: 12px; color: var(--text-sec);
+}
+.location-pill.syria { background: #FEF3C7; color: #92400E; }
+.location-pill.turkey { background: #EDE9FE; color: #5B21B6; }
+
+/* ===== FAMILIES DETAIL ===== */
+.families-section { padding: 80px 8%; background: var(--bg-light); }
+.families-section-inner { max-width: 1280px; margin: 0 auto; }
+
+.family-cards-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.family-cards-grid .family-card-full { grid-column: 1/-1; }
+
+.family-card {
+  background: white; border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.family-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-5px); }
+
+.fc-header {
+  background: var(--primary);
+  padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.fc-header::before {
+  content: '';
+  position: absolute; top: -30px; left: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+.fc-num { font-size: 11px; color: rgba(255,255,255,.55); font-weight: 500; }
+.fc-name { font-size: 17px; font-weight: 700; color: white; }
+.fc-total {
+  background: var(--accent); color: white;
+  font-size: 15px; font-weight: 700;
+  padding: 6px 14px; border-radius: 8px;
+  direction: ltr;
+}
+
+.fc-body { padding: 20px 22px; }
+.fc-info-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  margin-bottom: 18px;
+}
+.fc-info-item {
+  background: var(--bg-light); border-radius: 8px;
+  padding: 10px 13px;
+}
+.fc-info-label { font-size: 10.5px; color: var(--text-muted); display: block; margin-bottom: 2px; }
+.fc-info-value { font-size: 13px; font-weight: 600; color: var(--primary); }
+
+.fc-children-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.fc-children-title { font-size: 12.5px; font-weight: 700; color: var(--text-sec); }
+.fc-children-count {
+  background: var(--primary); color: white;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 9px; border-radius: 12px;
+}
+
+.fc-children-list { list-style: none; margin-bottom: 16px; }
+.fc-children-list li {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--bg-mid);
+  font-size: 13px;
+}
+.fc-children-list li:last-child { border-bottom: none; }
+.child-bullet { color: var(--accent); font-size: 8px; flex-shrink: 0; }
+.child-name-txt { font-weight: 600; color: var(--primary); }
+.child-age-txt { color: var(--text-muted); font-size: 12px; }
+.child-note-txt { color: var(--text-sec); font-size: 12px; }
+.child-alert {
+  background: #FEF3C7; color: #92400E;
+  font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
+}
+
+/* Monthly mini table */
+.fc-monthly {
+  background: var(--bg-light); border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.fc-monthly-title { font-size: 12px; font-weight: 600; color: var(--text-sec); margin-bottom: 10px; }
+.monthly-mini-table {
+  width: 100%; border-collapse: collapse; font-size: 11.5px;
+  min-width: 600px;
+}
+.monthly-mini-table th {
+  background: var(--primary); color: white;
+  padding: 6px 5px; text-align: center;
+  font-size: 10.5px; font-weight: 600;
+}
+.monthly-mini-table th:first-child { border-radius: 0 6px 6px 0; }
+.monthly-mini-table th:last-child { background: var(--accent); border-radius: 6px 0 0 6px; }
+.monthly-mini-table td { padding: 7px 5px; text-align: center; }
+.monthly-mini-table td:first-child {
+  font-weight: 700; color: var(--text-sec);
+  background: var(--bg-mid);
+}
+.monthly-mini-table td:last-child {
+  background: var(--accent); color: white; font-weight: 700;
+}
+.monthly-mini-table td.zero { color: var(--text-muted); }
+.monthly-mini-table td.val { font-weight: 600; color: var(--primary); direction: ltr; }
+.monthly-row-alt { background: white; }
+.monthly-row-alt td:first-child { background: white; }
+
+/* ===== CLOSING / NOTES ===== */
+.closing-wrap {
+  background: var(--primary);
+  padding: 80px 8%;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.closing-wrap::before {
+  content: '';
+  position: absolute; bottom: -80px; right: -80px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(196,150,42,.07);
+}
+.closing-inner { max-width: 860px; margin: 0 auto; position: relative; }
+
+.notes-box {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius); padding: 28px 32px;
+  text-align: right; margin-bottom: 36px;
+}
+.notes-title { font-size: 18px; font-weight: 700; color: white; margin-bottom: 14px; }
+.notes-text { font-size: 14.5px; color: rgba(255,255,255,.8); line-height: 2; }
+.notes-sig { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 14px; }
+
+.closing-verse-box {
+  background: rgba(196,150,42,.12);
+  border: 1px solid rgba(196,150,42,.3);
+  border-radius: var(--radius); padding: 22px 28px; margin-bottom: 28px;
+}
+.closing-verse-text { font-size: 20px; font-weight: 700; color: var(--accent-mid); }
+.closing-verse-ref { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; }
+
+.closing-dua { font-size: 16px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 2; }
+.closing-dua strong { color: var(--accent); font-weight: 700; }
+
+.final-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-top: 44px; padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.final-stat { text-align: center; }
+.final-stat-num { font-size: 26px; font-weight: 700; color: var(--accent); display: block; }
+.final-stat-lbl { font-size: 12px; color: rgba(255,255,255,.55); }
+
+/* ===== DIVIDER ===== */
+.ornament-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 0 auto 44px; max-width: 400px;
+}
+.ornament-divider::before, .ornament-divider::after {
+  content: ''; flex: 1;
+  height: 1px; background: var(--border);
+}
+.ornament-divider span { color: var(--accent); font-size: 18px; }
+
+/* ===== PROGRESS BAR (for monthly table) ===== */
+.progress-cell { min-width: 80px; }
+.progress-bar-wrap { background: var(--bg-mid); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width .5s ease; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+.animate-on-scroll { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== TOOLTIP ===== */
+[data-tip] { position: relative; cursor: default; }
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute; top: -34px; right: 50%; transform: translateX(50%);
+  background: #1C2B4A; color: white; font-size: 11px; padding: 5px 10px;
+  border-radius: 5px; white-space: nowrap; pointer-events: none; z-index: 999;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  nav, .print-btn { display: none !important; }
+  body { margin-top: 0 !important; }
+  #hero { min-height: auto; padding: 40px 8%; }
+  .hero-stats { page-break-inside: avoid; }
+  .family-card, .kpi-card, .chart-card { page-break-inside: avoid; }
+  .section, .families-section, .closing-wrap { padding: 30px 5%; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .charts-row { grid-template-columns: 1fr; }
+  .family-cards-grid { grid-template-columns: 1fr; }
+  .family-cards-grid .family-card-full { grid-column: 1; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .final-stats { grid-template-columns: repeat(2, 1fr); }
+  nav .nav-links { display: none; }
+}
+
+/* SPECIAL TAGS */
+.badge-status {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11.5px; font-weight: 600;
+}
+.badge-status.widow { background: #EDE9FE; color: #5B21B6; }
+.badge-status.divorcee { background: #FEE2E2; color: #991B1B; }
+
+body { margin-top: 58px; }
+
+/* Smooth counter */
+.counter { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon">☽</div>
+    <span class="nav-title">مبادرة كفالة الأرامل والأيتام</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#intro">عن المبادرة</a></li>
+    <li><a href="#financial">الملخص المالي</a></li>
+    <li><a href="#families">العائلات</a></li>
+    <li><a href="#closing">الخاتمة</a></li>
+  </ul>
+  <button class="print-btn" onclick="window.print()">⎙ طباعة / حفظ PDF</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-badge">التقرير السنوي ٢٠٢٥ — ٢٠٢٦</div>
+  <h1 class="hero-title">التقرير النهائي</h1>
+  <p class="hero-subtitle">تقرير حساب الأستاذ عبد الكريم</p>
+
+  <div class="hero-period">
+    <div>
+      <div class="period-label">الفترة المالية</div>
+      <div class="period-val">أبريل ٢٠٢٥م — فبراير ٢٠٢٦م</div>
+    </div>
+    <div style="width:1px;height:30px;background:rgba(255,255,255,.2)"></div>
+    <div>
+      <div class="period-label">العملة</div>
+      <div class="period-val">دولار أمريكي (USD)</div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat" data-tip="مجموع التبرعات المستحقة">
+      <span class="stat-num" data-target="32000" data-prefix="$">$32,000</span>
+      <span class="stat-lbl">إجمالي التبرعات</span>
+    </div>
+    <div class="hero-stat" data-tip="مجموع الكفالات والمساعدات">
+      <span class="stat-num" data-target="24820" data-prefix="$">$24,820</span>
+      <span class="stat-lbl">إجمالي المصروفات</span>
+    </div>
+    <div class="hero-stat" data-tip="عدد الأسر المستفيدة">
+      <span class="stat-num" data-target="12" data-prefix="">12</span>
+      <span class="stat-lbl">أسرة مكفولة</span>
+    </div>
+    <div class="hero-stat" data-tip="الفائض في نهاية الفترة">
+      <span class="stat-num" data-target="7180" data-prefix="$">$7,180</span>
+      <span class="stat-lbl">الفائض المتبقي</span>
+    </div>
+  </div>
+
+  <div class="hero-verse">
+    <div class="verse-text">﴿وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ﴾</div>
+    <div class="verse-ref">— سورة البقرة</div>
+  </div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section id="intro">
+<div class="section">
+  <div class="section-head animate-on-scroll">
+    <span class="section-eyebrow">الخلفية والأهداف</span>
+    <h2 class="section-title">نبذة عن المبادرة</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="intro-grid">
+    <div class="intro-text-col animate-on-scroll">
+      <div class="hadith-block">
+        <div class="hadith-label">قال النبي ﷺ:</div>
+        <div class="hadith-text">«أنا وكافل اليتيم في الجنة هكذا»</div>
+      </div>
+
+      <p class="intro-text">
+        بدأ المشروع بكفالة كريمة منكم لعدد من <span class="highlight">الأرامل</span>، بقصد الإعانة المباشرة وتخفيف الأعباء عن الأسر. ومع مرور الوقت ظهر أن <span class="highlight">الدعم المالي أعمق</span>، إذ كشفت المتابعة الميدانية عن احتياجات تربوية وتعليمية أعمق.
+      </p>
+
+      <p class="intro-text">
+        ومن خلال هذه المتابعة تبيّن وجود ضعف في <span class="highlight">الانضباط التعليمي</span> والارتباط بالقرآن الكريم داخل بعض الأسر، وبذلك انتقل العمل من كفالة مالية فقط إلى <span class="highlight">منظومة تعليمية متكاملة</span>.
+      </p>
+
+      <p class="intro-text">
+        كما تبيّن أن بعض الأرامل يمتلكن القدرة على تعليم القرآن الكريم، فتم إطلاق <span class="highlight">مبادرة كفالة الأرامل المحفِّظات</span> مع تحقيق كفاية جزئية أو كلية بحسب الجهد، وتفعيلهن داخل المنظومة التعليمية من منازلهن.
+      </p>
+
+      <div class="hadith-block" style="margin-top:8px">
+        <div class="hadith-label">قال تعالى:</div>
+        <div class="hadith-text">﴿إِنَّا لَا نُضِيعُ أَجْرَ الْمُحْسِنِينَ﴾</div>
+      </div>
+    </div>
+
+    <div class="milestones-grid animate-on-scroll" style="animation-delay:.15s">
+      <div class="milestone-card">
+        <div class="milestone-icon">📖</div>
+        <div class="milestone-body">
+          <h4>مقرأة سبيل الهدى</h4>
+          <p>إطار تعليمي منظم يجمع بين تعليم القرآن الكريم والمتابعة التربوية للأسر المكفولة وأبنائها.</p>
+        </div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">🤝</div>
+        <div class="milestone-body">
+          <h4>برنامج كلنا واحد</h4>
+          <p>لقاءات تعليمية وتربوية منتظمة مخصصة للأيتام الذكور، تعزز الاستقرار والانضباط وتوفر الاحتواء اللازم.</p>
+        </div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">💛</div>
+        <div class="milestone-body">
+          <h4>كفالة الأرامل المحفِّظات</h4>
+          <p>تفعيل الأرامل القادرات داخل المنظومة التعليمية، مع تحقيق كفاية جزئية أو كلية بحسب الجهد المبذول.</p>
+        </div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-icon">🌐</div>
+        <div class="milestone-body">
+          <h4>التسجيل العام في المقرأة</h4>
+          <p>فتح باب التسجيل أمام شرائح أوسع من المجتمع ليتسع نطاق الخير ويصل إلى من يحتاجه.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== FINANCIAL ===== -->
+<section id="financial" style="background:var(--bg-light);padding:80px 0">
+<div class="section">
+  <div class="section-head animate-on-scroll">
+    <span class="section-eyebrow">الأرقام والإحصاءات</span>
+    <h2 class="section-title">الملخص المالي</h2>
+    <div class="section-line"></div>
+    <p style="font-size:14px;color:var(--text-sec);margin-top:10px">أبريل ٢٠٢٥م — فبراير ٢٠٢٦م</p>
+  </div>
+
+  <div class="kpi-grid animate-on-scroll">
+    <div class="kpi-card gold">
+      <div class="kpi-label">إجمالي التبرعات المستحقة</div>
+      <div class="kpi-value gold">$32,000</div>
+      <div class="kpi-sub">للفترة الكاملة</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">مصروفات كفالات العائلات</div>
+      <div class="kpi-value">$24,320</div>
+      <div class="kpi-sub">على ١٢ أسرة</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">المساعدات المالية الإضافية</div>
+      <div class="kpi-value blue">$500</div>
+      <div class="kpi-sub">مساعدة طارئة</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">الفائض في نهاية السنة</div>
+      <div class="kpi-value green">$7,180</div>
+      <div class="kpi-sub">٢٢٫٤٪ من الإجمالي</div>
+    </div>
+  </div>
+
+  <div class="charts-row animate-on-scroll">
+    <div class="chart-card">
+      <div class="chart-title">توزيع الكفالات على العائلات</div>
+      <div class="chart-wrap" style="height:340px">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">المصروفات الشهرية الإجمالية (بالدولار)</div>
+      <div class="chart-wrap" style="height:340px">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate-on-scroll">
+    <h3 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:16px">
+      ملخص الكفالات حسب العائلة
+    </h3>
+    <div class="family-table-wrap">
+      <table class="family-table">
+        <thead>
+          <tr>
+            <th style="text-align:right">اسم الأسرة</th>
+            <th>الحالة</th>
+            <th>مكان الإقامة</th>
+            <th>عدد الأبناء</th>
+            <th class="gold-cell">الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" style="text-align:right">الإجمالي الكلي للمصروفات</td>
+            <td class="gold-cell">$24,320</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== FAMILIES ===== -->
+<section id="families" class="families-section">
+<div class="families-section-inner">
+  <div class="section-head animate-on-scroll">
+    <span class="section-eyebrow">البيانات التفصيلية</span>
+    <h2 class="section-title">معلومات العائلات المكفولة</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="family-cards-grid" id="familyCardsGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section id="closing" class="closing-wrap">
+  <div class="closing-inner">
+    <div class="notes-box animate-on-scroll">
+      <div class="notes-title">ملاحظة</div>
+      <div class="notes-text">
+        يتم مراعاة حال كل أسرة على حدة عند تحديد مقدار الصرف الشهري، وذلك بناءً على المتابعة الميدانية المستمرة لاحتياجات الأسر وأولوياتها، وبما يحقق المصلحة العامة ويضمن توجيه الدعم للأشد حاجة. وعلى هذا الأساس تم توزيع المصروفات وفق التفصيل المذكور أعلاه.
+      </div>
+      <div class="notes-sig">
+        نسأل الله تعالى أن يبارك في أموالكم وأنفسكم، وأن يجعل ما تقدمونه خالصاً لوجهه الكريم، وأن يتقبّل منا ومنكم صالح الأعمال.
+      </div>
+    </div>
+
+    <div class="closing-verse-box animate-on-scroll">
+      <div class="closing-verse-text">﴿وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ﴾</div>
+      <div class="closing-verse-ref">— سورة البقرة، آية ١١٠</div>
+    </div>
+
+    <div class="closing-dua animate-on-scroll">
+      نسأل الله أن يجعل ما كان من دعمكم <strong>سبباً في صالح باقٍ</strong> في بيوت وأجيال
+    </div>
+
+    <div class="final-stats animate-on-scroll">
+      <div class="final-stat">
+        <span class="final-stat-num">$32,000</span>
+        <span class="final-stat-lbl">إجمالي التبرعات</span>
+      </div>
+      <div class="final-stat">
+        <span class="final-stat-num">$24,820</span>
+        <span class="final-stat-lbl">إجمالي المصروفات</span>
+      </div>
+      <div class="final-stat">
+        <span class="final-stat-num">$7,180</span>
+        <span class="final-stat-lbl">الفائض</span>
+      </div>
+      <div class="final-stat">
+        <span class="final-stat-num">12</span>
+        <span class="final-stat-lbl">عائلة مستفيدة</span>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:rgba(255,255,255,.3);margin-top:40px">
+      التقرير النهائي — الأستاذ عبد الكريم — أبريل ٢٠٢٥م إلى فبراير ٢٠٢٦م
+    </p>
+  </div>
+</section>
+
+<!-- ===== DATA & SCRIPTS ===== -->
+<script>
+// ================================================================
+// DATA
+// ================================================================
+const families = [
+  {
+    name: 'إيمان محمد العلي', status: 'أرملة', age: 37,
+    location: 'تركيا، إسطنبول', rent: '14,000 ل.ت',
+    total: 1955, note: '',
+    children: [
+      { name: 'عبد الحميد', age: 15, note: 'يعمل في الخياطة — المعيل الوحيد', alert: true },
+      { name: 'براءة', age: 13, note: 'الصف الثامن' },
+      { name: 'ملك', age: 9, note: 'الصف الخامس' },
+    ],
+    monthly: [270,270,270,270,125,125,125,125,125,125,125]
+  },
+  {
+    name: 'لما السموري', status: 'أرملة', age: 42,
+    location: 'تركيا، إسطنبول', rent: '20,000 ل.ت',
+    total: 2200, note: '',
+    children: [
+      { name: 'صبا', age: 24, note: '' },
+      { name: 'محمد', age: 22, note: 'يعمل محاسباً' },
+      { name: 'سدرة', age: 20, note: '' },
+      { name: 'يونس', age: 18, note: 'المرحلة الثانوية' },
+    ],
+    monthly: [200,200,200,200,200,200,200,200,200,200,200]
+  },
+  {
+    name: 'هبة نداف', status: 'أرملة', age: 43,
+    location: 'تركيا، إسطنبول', rent: '34,000 ل.ت',
+    total: 3750, note: 'تُعيل أيضاً والدتها البالغة ٧٤ عاماً',
+    big: true,
+    children: [
+      { name: 'يوسف', age: 22, note: 'يعمل حلاقاً' },
+      { name: 'براء', age: 20, note: 'يعمل في مقهى' },
+      { name: 'محمد أمين', age: 19, note: 'متوقف عن الدراسة والعمل' },
+      { name: 'محمد هادي', age: 17, note: 'المرحلة الثانوية' },
+      { name: 'عيسى', age: 14, note: 'الصف السابع' },
+      { name: 'محمد طاهر', age: 12, note: 'الصف الخامس' },
+      { name: 'نور', age: 11, note: 'الصف الرابع' },
+      { name: 'بشرى', age: 24, note: 'متزوجة (تقيم مع والدتها)' },
+    ],
+    monthly: [300,300,350,350,350,350,350,350,350,350,350]
+  },
+  {
+    name: 'منار يازرجي', status: 'أرملة', age: 42,
+    location: 'سوريا، حلب', rent: '$100 (مليون ل.س)',
+    total: 2200, note: '',
+    children: [
+      { name: 'علي', age: 10, note: 'الصف الرابع', alert: true, alertText: 'مرض الربو' },
+      { name: 'مريم', age: 8, note: 'الصف الثالث', alert: true, alertText: 'مرض الربو' },
+    ],
+    monthly: [200,200,200,200,200,200,200,200,200,200,200]
+  },
+  {
+    name: 'غادة قدور', status: 'أرملة', age: 55,
+    location: 'سوريا، حمص', rent: 'لا يوجد (بيتها)',
+    total: 1115, note: 'عادت من تركيا إلى سوريا',
+    children: [
+      { name: 'وائل', age: 22, note: 'يبحث عن عمل بعد العودة' },
+    ],
+    monthly: [90,90,90,90,90,100,100,90,125,125,125]
+  },
+  {
+    name: 'خلود الزايد', status: 'أرملة', age: 47,
+    location: 'تركيا، إسطنبول الآسيوية', rent: '—',
+    total: 500, note: 'انتهت الكفالة بعد ٤ أشهر',
+    children: [
+      { name: 'جهاد', age: 17, note: 'المرحلة الثانوية' },
+      { name: 'سجود', age: 16, note: 'الصف العاشر' },
+      { name: 'سهاد', age: 15, note: 'الصف التاسع' },
+      { name: 'ريناد', age: 13, note: 'الصف السادس' },
+    ],
+    monthly: [125,125,125,125,0,0,0,0,0,0,0]
+  },
+  {
+    name: 'شفيقة البقاعي', status: 'أرملة مطلقة', age: 41,
+    location: 'تركيا، إسطنبول', rent: '20,000 ل.ت',
+    total: 360, note: 'انتهت الكفالة بعد ٤ أشهر',
+    children: [
+      { name: 'محمد', age: 20, note: 'المرحلة الثانوية' },
+      { name: 'ماسة', age: 17, note: 'المرحلة الثانوية' },
+      { name: 'محمود', age: 6, note: 'الصف الأول (من زوجها الثاني)' },
+      { name: 'ماريا', age: 4, note: 'من زوجها الثاني' },
+    ],
+    monthly: [90,90,90,90,0,0,0,0,0,0,0]
+  },
+  {
+    name: 'إيمان شهاب', status: 'أرملة', age: 40,
+    location: 'تركيا، إسطنبول', rent: '12,000 ل.ت',
+    total: 1800, note: '',
+    children: [
+      { name: 'جنى', age: 11, note: 'الصف الرابع', alert: true, alertText: 'مشاكل في النمو منذ الولادة' },
+      { name: 'أحلام', age: 8, note: 'الصف الثاني' },
+    ],
+    monthly: [210,210,210,210,210,125,125,125,125,125,125]
+  },
+  {
+    name: 'سوالف إدريس', status: 'أرملة', age: 47,
+    location: 'تركيا، إسطنبول', rent: '15,000 ل.ت',
+    total: 2860, note: 'المعيلة الوحيدة للعائلة',
+    children: [
+      { name: 'جنان', age: 23, note: 'سنة ثالثة جامعة' },
+      { name: 'جودي', age: 21, note: 'خريجة جامعة — تعويضات سنية' },
+    ],
+    monthly: [260,260,260,260,260,260,260,260,260,260,260]
+  },
+  {
+    name: 'منال عموري', status: 'أرملة', age: 42,
+    location: 'تركيا، إسطنبول', rent: '6,000 ل.ت',
+    total: 1675, note: '',
+    children: [
+      { name: 'حمزة', age: 18, note: 'يعمل في معمل الحلقوم' },
+      { name: 'جميل', age: 10, note: 'الصف الأول' },
+    ],
+    monthly: [200,200,200,200,125,125,125,125,125,125,125]
+  },
+  {
+    name: 'زهرة حسن الأقرع', status: 'أرملة', age: 38,
+    location: 'سوريا، إدلب', rent: 'لا يوجد',
+    total: 2035, note: '',
+    children: [
+      { name: 'حمزة', age: 17, note: 'يعمل في توزيع المياه' },
+      { name: 'عائشة', age: 14, note: 'الصف التاسع' },
+      { name: 'رضا', age: 9, note: 'الصف الأول' },
+    ],
+    monthly: [185,185,185,185,185,185,185,185,185,185,185]
+  },
+  {
+    name: 'هالة الحسن', status: 'أرملة', age: 50,
+    location: 'تركيا، إسطنبول', rent: '10,000 ل.ت',
+    total: 3870, note: '',
+    children: [
+      { name: 'مريم', age: 16, note: 'الصف العاشر' },
+      { name: 'آدم', age: 14, note: 'الصف الثامن' },
+      { name: 'جبرائيل', age: 13, note: 'الصف السادس' },
+      { name: 'جبرائيل', age: 12, note: 'الصف السادس' },
+    ],
+    monthly: [360,360,350,350,350,350,350,350,350,350,350]
+  },
+];
+
+const months = ['أبريل 25', 'مايو 25', 'يونيو 25', 'يوليو 25', 'أغسطس 25',
+                'سبتمبر 25', 'أكتوبر 25', 'نوفمبر 25', 'ديسمبر 25', 'يناير 26', 'فبراير 26'];
+const monthsShort = ['أبر', 'ماي', 'يون', 'يول', 'أغس', 'سبت', 'أكت', 'نوف', 'ديس', 'يناير', 'فبراير'];
+
+const monthlyTotals = months.map((_, i) => families.reduce((s, f) => s + f.monthly[i], 0));
+const totalExp = families.reduce((s,f) => s + f.total, 0);
+const maxMonthly = Math.max(...monthlyTotals);
+
+const palette = [
+  '#1C2B4A','#2A3F6B','#3D5A8A','#5472A0','#6B8DB5',
+  '#C4962A','#D4A84B','#E4BC6E','#B8853A','#9B6E2E',
+  '#4A7A5A','#6A9A7A'
+];
+
+const ordinals = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة',
+  'السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة'];
+
+// ================================================================
+// SUMMARY TABLE
+// ================================================================
+const tbody = document.getElementById('summaryTableBody');
+families.forEach((f, i) => {
+  const locClass = f.location.includes('سوريا') ? 'syria' : 'turkey';
+  const pct = Math.round(f.total / totalExp * 100);
+  tbody.innerHTML += `
+    <tr>
+      <td style="text-align:right;font-weight:700">${f.name}</td>
+      <td><span class="badge-status ${f.status.includes('مطلق') ? 'divorcee' : 'widow'}">${f.status}</span></td>
+      <td><span class="location-pill ${locClass}">${f.location}</span></td>
+      <td style="font-weight:600">${f.children.length}</td>
+      <td style="color:var(--accent);font-weight:700;direction:ltr">$${f.total.toLocaleString()}</td>
+    </tr>`;
+});
+
+// ================================================================
+// FAMILY CARDS
+// ================================================================
+const grid = document.getElementById('familyCardsGrid');
+families.forEach((f, idx) => {
+  const isBig = f.big || false;
+  const locClass = f.location.includes('سوريا') ? 'syria' : 'turkey';
+  const statusClass = f.status.includes('مطلق') ? 'divorcee' : 'widow';
+  const nonzeroMonths = f.monthly.filter(v => v > 0);
+  const maxM = Math.max(...nonzeroMonths);
+
+  const childrenHtml = f.children.map(ch => {
+    const alertHtml = (ch.alert && ch.alertText)
+      ? `<span class="child-alert">⚠ ${ch.alertText}</span>`
+      : (ch.alert ? `<span class="child-alert">⚠</span>` : '');
+    return `
+      <li>
+        <span class="child-bullet">◆</span>
+        <span class="child-name-txt">${ch.name}</span>
+        <span class="child-age-txt">(${ch.age} سنة)</span>
+        ${ch.note ? `<span class="child-note-txt"> — ${ch.note}</span>` : ''}
+        ${alertHtml}
+      </li>`;
+  }).join('');
+
+  const monthlyHtml = monthsShort.map((m, i) => {
+    const v = f.monthly[i];
+    const cls = v === 0 ? 'zero' : 'val';
+    const txt = v === 0 ? '—' : `$${v}`;
+    return `<td class="${cls}">${txt}</td>`;
+  }).join('');
+
+  const total = f.monthly.reduce((a,b) => a+b, 0);
+
+  const noteHtml = f.note ? `<div style="background:var(--accent-lt);border-right:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:12.5px;color:var(--primary);margin-bottom:12px">${f.note}</div>` : '';
+
+  const card = document.createElement('div');
+  card.className = `family-card animate-on-scroll${isBig ? ' family-card-full' : ''}`;
+  card.innerHTML = `
+    <div class="fc-header">
+      <div class="fc-num">العائلة ${ordinals[idx]}</div>
+      <div class="fc-name">${f.name}</div>
+      <div class="fc-total">$${f.total.toLocaleString()}</div>
+    </div>
+    <div class="fc-body">
+      <div class="fc-info-grid">
+        <div class="fc-info-item">
+          <span class="fc-info-label">الحالة الاجتماعية</span>
+          <span class="fc-info-value"><span class="badge-status ${statusClass}">${f.status}</span></span>
+        </div>
+        <div class="fc-info-item">
+          <span class="fc-info-label">العمر</span>
+          <span class="fc-info-value">${f.age} سنة</span>
+        </div>
+        <div class="fc-info-item">
+          <span class="fc-info-label">مكان الإقامة</span>
+          <span class="fc-info-value"><span class="location-pill ${locClass}">${f.location}</span></span>
+        </div>
+        <div class="fc-info-item">
+          <span class="fc-info-label">إيجار المنزل</span>
+          <span class="fc-info-value">${f.rent}</span>
+        </div>
+      </div>
+      ${noteHtml}
+      <div class="fc-children-header">
+        <span class="fc-children-title">الأبناء</span>
+        <span class="fc-children-count">${f.children.length} أفراد</span>
+      </div>
+      <ul class="fc-children-list">${childrenHtml}</ul>
+      <div class="fc-monthly">
+        <div class="fc-monthly-title">الجدول الشهري التفصيلي — من أبريل ٢٠٢٥م إلى فبراير ٢٠٢٦م</div>
+        <div style="overflow-x:auto">
+        <table class="monthly-mini-table">
+          <thead>
+            <tr>
+              <th>الشهر</th>
+              ${monthsShort.map(m => `<th>${m}</th>`).join('')}
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>المبلغ $</td>
+              ${monthlyHtml}
+              <td>$${total.toLocaleString()}</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+// ================================================================
+// CHARTS
+// ================================================================
+Chart.defaults.font.family = "'IBM Plex Sans Arabic', 'Segoe UI', Arial, sans-serif";
+
+// Donut chart
+const donutCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(donutCtx, {
+  type: 'doughnut',
+  data: {
+    labels: families.map(f => f.name),
+    datasets: [{
+      data: families.map(f => f.total),
+      backgroundColor: palette,
+      borderColor: '#ffffff',
+      borderWidth: 2.5,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: {
+      legend: {
+        position: 'left',
+        rtl: true,
+        labels: {
+          font: { size: 11, family: "'IBM Plex Sans Arabic', sans-serif" },
+          padding: 10,
+          boxWidth: 12, boxHeight: 12,
+          generateLabels: (chart) => {
+            const ds = chart.data.datasets[0];
+            return chart.data.labels.map((lbl, i) => ({
+              text: `${lbl}  $${ds.data[i].toLocaleString()}`,
+              fillStyle: ds.backgroundColor[i],
+              strokeStyle: '#fff',
+              lineWidth: 1,
+              index: i,
+            }));
+          }
+        }
+      },
+      tooltip: {
+        rtl: true,
+        callbacks: {
+          label: ctx => ` $${ctx.parsed.toLocaleString()} (${(ctx.parsed/totalExp*100).toFixed(1)}%)`
+        }
+      }
+    }
+  }
+});
+
+// Bar chart
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'المصروفات الشهرية',
+      data: monthlyTotals,
+      backgroundColor: monthlyTotals.map(v => v === maxMonthly ? '#C4962A' : '#1C2B4A'),
+      borderRadius: 6,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        rtl: true,
+        callbacks: { label: ctx => ` $${ctx.parsed.y.toLocaleString()}` }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { font: { size: 11 }, color: '#5A6478' },
+        grid: { display: false }
+      },
+      y: {
+        ticks: {
+          font: { size: 11 }, color: '#5A6478',
+          callback: v => '$' + v.toLocaleString()
+        },
+        grid: { color: '#EEF1F8', lineWidth: 1 },
+        beginAtZero: true
+      }
+    }
+  }
+});
+
+// ================================================================
+// SCROLL ANIMATIONS
+// ================================================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// ================================================================
+// ACTIVE NAV LINK
+// ================================================================
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+</script>
+</body>
+</html>
